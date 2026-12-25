@@ -46,13 +46,17 @@ async function _find(): Promise<StorefrontView> {
         ).filter((product) => product !== null),
       })),
     );
+    const categories = (await catalogRepository.findCategories()).map(
+      presentCategory,
+    );
     return {
       name: config.SHOP_NAME,
       banners: content.banners.filter((banner) => banner.enabled),
       collections: collections.filter((section) => section.products.length > 0),
-      categories: (await catalogRepository.findCategories()).map(
-        presentCategory,
-      ),
+      categories,
+      lines: content.lines,
+      textures: content.textures,
+      pair: content.pair,
     };
   });
 }

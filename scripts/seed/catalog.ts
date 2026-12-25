@@ -17,8 +17,13 @@ export function samplePhotos(): Record<string, string> {
       ...detail.scenes.map((scene) => scene.image),
     ]),
     ...categories.flatMap((category) => category.image ?? []),
-    ...home.banners.map((banner) => banner.image),
+    ...home.banners.flatMap(({ image, mobileImage }) => [
+      image,
+      ...(mobileImage ? [mobileImage] : []),
+    ]),
     ...home.collections.flatMap((section) => section.image ?? []),
+    ...home.textures.map((texture) => texture.image),
+    ...[home.pair.image, home.pair.mobileImage].filter((image) => !!image),
   ];
   return Object.fromEntries(images.map(({ url }) => [url, "public" + url]));
 }
@@ -114,6 +119,9 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
       banners: home.banners.map((banner) => ({
         ...banner,
         image: uploaded(banner.image),
+        ...(banner.mobileImage
+          ? { mobileImage: uploaded(banner.mobileImage) }
+          : {}),
         // 견본 주소의 카테고리와 상품은 slug 이므로 저장된 id 로 바꾼다.
         href: banner.href
           .replace(
@@ -130,6 +138,24 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
         ...(image ? { image: uploaded(image) } : {}),
         productIds: products.flatMap((p) => productIds.get(p.slug) ?? []),
       })),
+      lines: home.lines,
+      textures: home.textures.map(({ name, image }) => ({
+        name,
+        image: uploaded(image),
+      })),
+      pair: {
+        ...home.pair,
+        shampooCategoryId: categoryIds.get(home.pair.shampooCategoryId) ?? "",
+        treatmentCategoryId:
+          categoryIds.get(home.pair.treatmentCategoryId) ?? "",
+        rules: home.pair.rules.map((rule) => ({
+          ...rule,
+          shampooId: productIds.get(rule.shampooId) ?? "",
+          treatmentId: productIds.get(rule.treatmentId) ?? "",
+        })),
+        image: home.pair.image && uploaded(home.pair.image),
+        mobileImage: home.pair.mobileImage && uploaded(home.pair.mobileImage),
+      },
     });
   return { added, homeKept };
 }

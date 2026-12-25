@@ -78,7 +78,9 @@ async function visible(view: unknown) {
   let text = JSON.stringify(view).replaceAll(STORED, "/sample/");
   for (const [id, slug] of slugs) text = text.replaceAll(id, slug);
   return JSON.parse(text, (key, value) =>
-    ["width", "height", "createdLabel"].includes(key) ? undefined : value,
+    ["width", "height", "thumb", "createdLabel"].includes(key)
+      ? undefined
+      : value,
   );
 }
 const allProducts = async () =>
@@ -101,6 +103,24 @@ it("moves the whole sample shop so the live screens show the same content", asyn
   expect(await visible((await allProducts()).map(presentProduct))).toEqual(
     await visible(products),
   );
+  // 줄과 제형으로 거른 목록도 견본과 같아야 한다.
+  const ids = async (filter: object) =>
+    (
+      await catalogRepository.findAll(
+        { search: "", status: "", ...filter },
+        { page: 1, limit: 100 },
+        true,
+      )
+    ).items.map((product) => product.slug);
+  const [{ name: line }] = home.lines;
+  const [{ name: texture }] = home.textures;
+  expect(await ids({ line })).toEqual(
+    products.filter((p) => p.detail.line === line).map((p) => p.slug),
+  );
+  expect(await ids({ texture })).toEqual(
+    products.filter((p) => p.detail.texture === texture).map((p) => p.slug),
+  );
+  expect(await ids({ line: "없는 색" })).toEqual([]);
   // 옮긴 홈을 관리자에서 그대로 다시 저장할 수 있어야 한다.
   const saved = storefrontSchema.parse(
     JSON.parse((await storefrontRepository.find())!),
@@ -115,6 +135,10 @@ it("keeps the owner's edits, category photos and stock when it runs again", asyn
   const { id, slug, name } = (await catalogRepository.findCategories())[0];
   await catalogRepository.save(
     { ...presentProduct(product), name: "주인이 고친 상품" },
+    "owner",
+  );
+  await catalogRepository.saveCategory(
+    { id, slug, name, image: Object.values(photos)[0] },
     "owner",
   );
   // 사진을 보내지 않으면 저장된 사진을 그대로 둔다.

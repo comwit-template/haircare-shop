@@ -2656,6 +2656,11 @@
       "intercepted": false
     },
     {
+      "file": "src/app/(app)/(top-level)/pair/page.tsx",
+      "path": "/pair",
+      "intercepted": false
+    },
+    {
       "file": "src/app/(app)/(top-level)/products/page.tsx",
       "path": "/products",
       "intercepted": false

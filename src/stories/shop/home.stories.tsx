@@ -1,11 +1,7 @@
 /* oxlint-disable custom/kebab-case-filename -- Storybook CSF convention. */
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
-import { Suspense } from "react";
-import Home, {
-  NewArrivals,
-  NewArrivalsSkeleton,
-} from "@/services/app/page/home";
+import Home from "@/services/app/page/home";
 import TopLevelLayout from "@/app/(app)/(top-level)/layout";
 import { product, sampleStore } from "../fixtures";
 const meta = {
@@ -13,13 +9,7 @@ const meta = {
   parameters: { nextjs: { navigation: { pathname: "/" } } },
   render: () => (
     <TopLevelLayout>
-      <Home
-        newArrivals={
-          <Suspense fallback={<NewArrivalsSkeleton />}>
-            <NewArrivals />
-          </Suspense>
-        }
-      />
+      <Home />
     </TopLevelLayout>
   ),
 } satisfies Meta;
@@ -91,12 +81,12 @@ export const ManagedBanners: Story = {
     const region = within(
       await canvas.findByRole("region", { name: "스토어 배너" }),
     );
-    await expect(region.getAllByRole("img")).toHaveLength(2);
+    // 지금 보이는 배너만 읽히고, 색을 고르면 다음 배너로 바뀐다.
+    await expect(region.getAllByRole("img")).toHaveLength(1);
     await expect(region.queryByAltText("비공개 배너")).toBeNull();
-    await userEvent.click(region.getByRole("button", { name: "다음 배너" }));
-    await expect(await region.findByText("2 / 2")).toBeVisible();
+    await userEvent.click(region.getByRole("button", { name: "두 번째 배너" }));
     await expect(
-      region.getByRole("link", { name: "두 번째 배너" }),
+      await region.findByRole("link", { name: "두 번째 배너" }),
     ).toHaveAttribute("href", "/products/" + product.id);
   },
 };
