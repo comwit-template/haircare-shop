@@ -97,7 +97,7 @@ export function Catalog({ params }: { params: URLSearchParams }) {
 
 function Filter({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <nav aria-label={`${label} 거르기`}>
+    <nav aria-label={`${label} 필터`}>
       <span aria-hidden="true">{label}</span>
       <ul>{children}</ul>
     </nav>

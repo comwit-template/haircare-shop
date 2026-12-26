@@ -95,14 +95,14 @@ export const pair = {
   image: "zone.webp",
   mobileImage: "zone-m.webp",
   scalps: [
-    { name: "기름진", text: "저녁이면 뿌리가 눌려요" },
-    { name: "보통", text: "하루 한 번 감으면 괜찮아요" },
-    { name: "건조한", text: "감고 나면 당겨요" },
+    { name: "기름진", text: "저녁이면 뿌리에 기름기가 돌아요" },
+    { name: "보통", text: "하루 한 번 감으면 산뜻해요" },
+    { name: "건조한", text: "샴푸 후 두피가 당겨요" },
   ],
   ends: [
-    { name: "가는", text: "금방 가라앉아요" },
-    { name: "상한", text: "빗으면 걸려요" },
-    { name: "염색한", text: "색을 낸 머리예요" },
+    { name: "가는", text: "모발이 가늘고 쉽게 처져요" },
+    { name: "상한", text: "머리끝이 빗에 자주 걸려요" },
+    { name: "염색한", text: "염색 후 머리끝이 뻣뻣해요" },
   ],
   rules: [
     [
@@ -110,63 +110,63 @@ export const pair = {
       "가는",
       "pistachio-shampoo",
       "linen-treatment",
-      "두피는 산뜻하게 씻고, 끝은 가볍게 덮어요.",
+      "지성 두피에는 젤 샴푸, 가는 모발에는 가벼운 크림을 추천합니다.",
     ],
     [
       "기름진",
       "상한",
       "pistachio-shampoo",
       "apricot-treatment",
-      "두피는 산뜻하게 씻고, 되직한 크림은 끝에만 발라요.",
+      "젤 샴푸로 두피를 씻고, 엉키는 머리끝에 되직한 크림을 발라 주세요.",
     ],
     [
       "기름진",
       "염색한",
       "pistachio-shampoo",
       "tomato-treatment",
-      "거품은 두피에만 두고, 끝은 약산성 크림으로 감싸요.",
+      "샴푸로 두피를 씻고, 염색한 머리끝에 약산성 트리트먼트를 발라 주세요.",
     ],
     [
       "보통",
       "가는",
       "linen-shampoo",
       "pistachio-treatment",
-      "매일 쓰는 샴푸에 얇게 펴지는 트리트먼트를 더해요.",
+      "매일 쓰는 젤 샴푸와 가는 모발에 가볍게 펴 바르는 트리트먼트입니다.",
     ],
     [
       "보통",
       "상한",
       "linen-shampoo",
       "apricot-pack",
-      "샴푸는 가볍게, 일주일에 두 번은 팩으로 바꿔요.",
+      "일주일에 두 번은 샴푸 후 머리끝에 헤어팩을 바르고 10분 뒤 헹궈 주세요.",
     ],
     [
       "보통",
       "염색한",
       "tomato-shampoo",
       "linen-treatment",
-      "색을 낸 머리는 샴푸부터 약산성으로 골라요.",
+      "염색 모발용 약산성 샴푸와 가벼운 크림 트리트먼트를 추천합니다.",
     ],
     [
       "건조한",
       "가는",
       "apricot-shampoo",
       "linen-treatment",
-      "두피는 크림 거품으로, 끝은 무겁지 않게 마무리해요.",
+      "건조한 두피에는 크림 샴푸, 가는 모발에는 가벼운 트리트먼트를 추천합니다.",
     ],
     [
       "건조한",
       "상한",
       "apricot-shampoo",
       "tomato-pack",
-      "두피도 끝도 되직하게. 헹구는 시간을 넉넉히 잡아요.",
+      "크림 샴푸로 두피를 씻고, 손상된 머리끝에 헤어팩을 바른 뒤 10분 후 헹궈 주세요.",
     ],
     [
       "건조한",
       "염색한",
       "apricot-shampoo",
       "tomato-treatment",
-      "크림 거품으로 천천히 감고, 끝은 약산성으로 닫아요.",
+      "크림 샴푸로 두피를 씻고, 염색한 머리끝에 약산성 트리트먼트를 발라 주세요.",
     ],
   ] as [
     scalp: string,
@@ -178,23 +178,23 @@ export const pair = {
 };
 
 /** 판매자만 아는 정보. 견본에는 지어 적지 않는다. */
-const TO_FILL = "포장에 적힌 그대로 채울 자리예요";
+const TO_FILL = "";
 export const cosmeticFacts: [name: string, value: string][] = [
   ["전성분", TO_FILL],
   ["사용기한", TO_FILL],
   ["화장품책임판매업자", TO_FILL],
   ["만든 곳", TO_FILL],
-  ["기능성화장품", "심사받거나 보고한 제품만 그 내용을 적을 자리예요"],
+  ["기능성화장품", TO_FILL],
   ["사용할 때 주의할 점", TO_FILL],
 ];
 const towelFacts: [name: string, value: string][] = [
   ["크기", "26 × 65cm"],
-  ["소재", "판매자가 확인해 적을 자리예요"],
-  ["세탁", "판매자가 확인해 적을 자리예요"],
-  ["만든 곳", "판매자가 확인해 적을 자리예요"],
+  ["소재", TO_FILL],
+  ["세탁", TO_FILL],
+  ["만든 곳", TO_FILL],
 ];
 
-export const detailNotice = "사진은 AI로 만들었고 가격, 용량, 재고는 예시예요.";
+export const detailNotice = "";
 
 const shots = (id: string, line: string) => [
   `${id}.webp`,
@@ -208,17 +208,22 @@ const sizes = (prices: Record<string, number>) => ({
 const wash = {
   image: "use-scalp.webp",
   title: "거품은 두피에만",
-  text: "손끝으로 두피를 문지르고, 머리끝은 흘러내리는 거품으로 충분해요.",
+  text: "손끝으로 두피를 문지르고, 머리끝은 흘러내리는 거품으로 씻어 주세요.",
+};
+const scrub = {
+  image: "use-scalp.webp",
+  title: "샴푸 전 젖은 두피에",
+  text: "손끝으로 가볍게 원을 그리며 문지른 뒤 알갱이가 녹으면 헹궈 주세요.",
 };
 const coat = {
   image: "use-ends.webp",
   title: "귀 아래부터 끝까지",
-  text: "두피는 비워 두고 머리끝부터 쥐듯이 발라요.",
+  text: "두피를 피해 머리끝부터 가볍게 쥐듯이 발라 주세요.",
 };
 const after = {
   image: "use-drop.webp",
-  title: "감고 나서 바로",
-  text: "수건으로 물기를 눌러 낸 다음, 마르기 전에 써요.",
+  title: "머리를 감은 뒤",
+  text: "수건으로 물기를 가볍게 눌러 낸 뒤 사용합니다.",
 };
 
 export const items: SampleItem[] = [
@@ -229,14 +234,14 @@ export const items: SampleItem[] = [
     category: "shampoo",
     ...sizes({ "300ml": 19000, "500ml": 28000 }),
     description:
-      "저녁이면 뿌리가 눌리는 두피를 위한 투명한 젤 샴푸예요. 거품이 빨리 나고 깨끗하게 헹궈져요.",
+      "저녁이면 모근에 기름기가 도는 분께 추천하는 투명한 젤 샴푸입니다. 거품이 빨리 나고 산뜻하게 헹궈집니다.",
     images: shots("pistachio-shampoo", "pistachio"),
     line: "피스타치오",
     texture: "젤",
     ingredients: [
-      ["코코글루코사이드", "코코넛에서 얻은 세정 성분이에요."],
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["코코글루코사이드", "코코넛 유래 세정 성분"],
+      ["베타인", "사탕무 유래 보습 성분"],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "두피까지 충분히 적신 다음 손에서 거품을 내요.",
@@ -252,15 +257,14 @@ export const items: SampleItem[] = [
     name: "피스타치오 트리트먼트",
     category: "treatment",
     ...sizes({ "200ml": 22000 }),
-    description:
-      "얇게 펴지는 가벼운 크림이에요. 머리카락이 가늘어 금방 가라앉는 분도 무겁지 않게 써요.",
+    description: "가늘고 쉽게 처지는 모발에 얇게 펴 바르는 가벼운 크림입니다.",
     images: shots("pistachio-treatment", "pistachio"),
     line: "피스타치오",
     texture: "크림",
     ingredients: [
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
+      ["베타인", "사탕무 유래 보습 성분"],
       ["하이드롤라이즈드케라틴", "머리카락 겉을 감싸 빗질이 매끄러워요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "수건으로 물기를 한 번 눌러 내요.",
@@ -277,13 +281,13 @@ export const items: SampleItem[] = [
     category: "scalp",
     ...sizes({ "100ml": 24000 }),
     description:
-      "감고 난 두피에 바로 떨어뜨리는 묽은 토닉이에요. 끈적임 없이 말라요.",
+      "샴푸 후 젖은 두피에 쓰는 묽은 토닉입니다. 끈적임 없이 마릅니다.",
     images: shots("pistachio-tonic", "pistachio"),
     line: "피스타치오",
     texture: "워터",
     ingredients: [
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["베타인", "사탕무 유래 보습 성분"],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "수건으로 두피의 물기를 눌러 내요.",
@@ -299,14 +303,13 @@ export const items: SampleItem[] = [
     name: "피스타치오 헤어 미스트",
     category: "finish",
     ...sizes({ "120ml": 18000 }),
-    description:
-      "눌린 뿌리에 뿌리고 손으로 빗으면 모양이 다시 살아나는 가벼운 미스트예요.",
+    description: "눌린 뿌리에 뿌려 손으로 모양을 잡는 가벼운 미스트입니다.",
     images: shots("pistachio-mist", "pistachio"),
     line: "피스타치오",
     texture: "워터",
     ingredients: [
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["베타인", "사탕무 유래 보습 성분"],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "젖은 머리나 마른 머리에 한 뼘 떨어져 뿌려요.",
@@ -327,16 +330,16 @@ export const items: SampleItem[] = [
     line: "피스타치오",
     texture: "스크럽",
     ingredients: [
-      ["천일염", "물에 닿으면 녹는 고운 알갱이예요."],
-      ["카올린", "남은 피지와 스타일링 제품을 붙잡는 흰 점토예요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["천일염", "물에 녹는 고운 소금 알갱이"],
+      ["카올린", "피지와 스타일링 잔여물을 흡착하는 흰 점토"],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "샴푸 전에 두피를 적셔요.",
       "한 스푼을 덜어 손끝으로 둥글게 문질러요.",
-      "알갱이가 녹으면 헹구고 샴푸로 이어 가요.",
+      "알갱이가 녹으면 물로 헹군 뒤 샴푸로 씻어 주세요.",
     ],
-    scenes: [wash],
+    scenes: [scrub],
     facts: cosmeticFacts,
   },
   {
@@ -346,7 +349,7 @@ export const items: SampleItem[] = [
     category: "towel",
     price: 24000,
     description:
-      "도톰한 올이 물기를 빨리 먹는 머리 수건이에요. 뒤에 단추가 있어 감은 채로 움직여도 풀리지 않아요.",
+      "머리카락을 감싸 물기를 흡수하는 도톰한 헤어 타월입니다. 끝을 비틀어 뒤쪽 단추에 고정하면 두 손이 자유롭습니다.",
     images: shots("pistachio-towel", "pistachio"),
     line: "피스타치오",
     howto: [
@@ -363,14 +366,14 @@ export const items: SampleItem[] = [
     category: "shampoo",
     ...sizes({ "300ml": 21000, "500ml": 31000 }),
     description:
-      "감고 나면 당기는 두피를 위한 크림 샴푸예요. 거품이 조밀하고 천천히 헹궈져요.",
+      "샴푸 후 두피가 당기는 분께 추천하는 크림 샴푸입니다. 조밀한 거품이 남지 않도록 충분히 헹궈 주세요.",
     images: shots("apricot-shampoo", "apricot"),
     line: "살구",
     texture: "크림",
     ingredients: [
       ["살구씨오일", "가볍게 스며드는 식물 오일이에요."],
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["베타인", "사탕무 유래 보습 성분"],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "두피까지 충분히 적신 다음 손에서 거품을 내요.",
@@ -387,14 +390,14 @@ export const items: SampleItem[] = [
     category: "treatment",
     ...sizes({ "200ml": 24000 }),
     description:
-      "빗으면 걸리는 머리끝에 바르는 되직한 크림이에요. 헹군 뒤에도 끝이 촉촉해요.",
+      "빗에 자주 걸리는 머리끝에 바르는 되직한 크림입니다. 살구씨오일과 케라틴을 담았습니다.",
     images: shots("apricot-treatment", "apricot"),
     line: "살구",
     texture: "크림",
     ingredients: [
       ["살구씨오일", "가볍게 스며드는 식물 오일이에요."],
       ["하이드롤라이즈드케라틴", "머리카락 겉을 감싸 빗질이 매끄러워요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "수건으로 물기를 한 번 눌러 내요.",
@@ -410,15 +413,14 @@ export const items: SampleItem[] = [
     name: "살구 두피 에센스",
     category: "scalp",
     ...sizes({ "100ml": 26000 }),
-    description:
-      "건조한 두피에 눌러 바르는 에센스예요. 물처럼 떨어지고 촉촉하게 남아요.",
+    description: "건조한 두피에 손끝으로 눌러 바르는 워터 타입 에센스입니다.",
     images: shots("apricot-tonic", "apricot"),
     line: "살구",
     texture: "워터",
     ingredients: [
       ["캐모마일꽃수", "물 대신 넣은 꽃수예요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
+      ["글리세린", "수분을 머금는 보습 성분"],
+      ["베타인", "사탕무 유래 보습 성분"],
     ],
     howto: [
       "수건으로 두피의 물기를 눌러 내요.",
@@ -434,7 +436,8 @@ export const items: SampleItem[] = [
     name: "살구 헤어 오일",
     category: "finish",
     ...sizes({ "80ml": 26000 }),
-    description: "말리기 전 머리끝에 두 방울이면 되는 가벼운 오일이에요.",
+    description:
+      "머리를 말리기 전 젖은 머리끝에 한두 방울 바르는 가벼운 오일입니다.",
     images: shots("apricot-oil", "apricot"),
     line: "살구",
     texture: "오일",
@@ -456,7 +459,7 @@ export const items: SampleItem[] = [
     category: "treatment",
     ...sizes({ "200g": 32000 }),
     description:
-      "수건으로 감싸고 10분 두는 되직한 팩이에요. 트리트먼트 대신 일주일에 두 번 써요.",
+      "일주일에 두 번 트리트먼트 대신 쓰는 헤어팩입니다. 머리끝에 바르고 수건으로 10분간 감싸 주세요.",
     images: shots("apricot-pack", "apricot"),
     line: "살구",
     texture: "크림",
@@ -480,7 +483,7 @@ export const items: SampleItem[] = [
     category: "towel",
     price: 24000,
     description:
-      "도톰한 올이 물기를 빨리 먹는 머리 수건이에요. 뒤에 단추가 있어 감은 채로 움직여도 풀리지 않아요.",
+      "머리카락을 감싸 물기를 흡수하는 도톰한 헤어 타월입니다. 끝을 비틀어 뒤쪽 단추에 고정하면 두 손이 자유롭습니다.",
     images: shots("apricot-towel", "apricot"),
     line: "살구",
     howto: [
@@ -497,14 +500,14 @@ export const items: SampleItem[] = [
     category: "shampoo",
     ...sizes({ "300ml": 18000, "500ml": 26000 }),
     description:
-      "하루 한 번 감는 분을 위한 기본 샴푸예요. 묽은 젤이 금방 거품으로 바뀌어요.",
+      "매일 머리를 감는 분께 추천하는 젤 샴푸입니다. 묽은 제형으로 거품이 빨리 납니다.",
     images: shots("linen-shampoo", "linen"),
     line: "리넨",
     texture: "젤",
     ingredients: [
-      ["코코글루코사이드", "코코넛에서 얻은 세정 성분이에요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
+      ["코코글루코사이드", "코코넛 유래 세정 성분"],
+      ["글리세린", "수분을 머금는 보습 성분"],
+      ["베타인", "사탕무 유래 보습 성분"],
     ],
     howto: [
       "두피까지 충분히 적신 다음 손에서 거품을 내요.",
@@ -521,14 +524,14 @@ export const items: SampleItem[] = [
     category: "treatment",
     ...sizes({ "200ml": 21000 }),
     description:
-      "가는 머리끝을 가볍게 덮는 트리트먼트예요. 말리고 나면 손가락이 끝까지 지나가요.",
+      "가는 모발에 쓰는 가벼운 크림 트리트먼트입니다. 귀 아래부터 머리끝까지 펴 발라 주세요.",
     images: shots("linen-treatment", "linen"),
     line: "리넨",
     texture: "크림",
     ingredients: [
       ["하이드롤라이즈드케라틴", "머리카락 겉을 감싸 빗질이 매끄러워요."],
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["베타인", "사탕무 유래 보습 성분"],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "수건으로 물기를 한 번 눌러 내요.",
@@ -550,8 +553,8 @@ export const items: SampleItem[] = [
     line: "리넨",
     texture: "워터",
     ingredients: [
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
+      ["글리세린", "수분을 머금는 보습 성분"],
+      ["베타인", "사탕무 유래 보습 성분"],
     ],
     howto: [
       "수건으로 두피의 물기를 눌러 내요.",
@@ -568,13 +571,13 @@ export const items: SampleItem[] = [
     category: "finish",
     ...sizes({ "120ml": 17000 }),
     description:
-      "마른 머리에 뿌리는 물 같은 미스트예요. 갓 마른 리넨 향이 옅게 남아요.",
+      "마른 모발에도 뿌릴 수 있는 워터 미스트입니다. 리넨 향이 은은하게 남습니다.",
     images: shots("linen-mist", "linen"),
     line: "리넨",
     texture: "워터",
     ingredients: [
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
+      ["글리세린", "수분을 머금는 보습 성분"],
+      ["베타인", "사탕무 유래 보습 성분"],
     ],
     howto: [
       "젖은 머리나 마른 머리에 한 뼘 떨어져 뿌려요.",
@@ -595,16 +598,16 @@ export const items: SampleItem[] = [
     line: "리넨",
     texture: "스크럽",
     ingredients: [
-      ["천일염", "물에 닿으면 녹는 고운 알갱이예요."],
-      ["카올린", "남은 피지와 스타일링 제품을 붙잡는 흰 점토예요."],
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
+      ["천일염", "물에 녹는 고운 소금 알갱이"],
+      ["카올린", "피지와 스타일링 잔여물을 흡착하는 흰 점토"],
+      ["베타인", "사탕무 유래 보습 성분"],
     ],
     howto: [
       "샴푸 전에 두피를 적셔요.",
       "한 스푼을 덜어 손끝으로 둥글게 문질러요.",
-      "알갱이가 녹으면 헹구고 샴푸로 이어 가요.",
+      "알갱이가 녹으면 물로 헹군 뒤 샴푸로 씻어 주세요.",
     ],
-    scenes: [wash],
+    scenes: [scrub],
     facts: cosmeticFacts,
   },
   {
@@ -614,7 +617,7 @@ export const items: SampleItem[] = [
     category: "towel",
     price: 24000,
     description:
-      "도톰한 올이 물기를 빨리 먹는 머리 수건이에요. 뒤에 단추가 있어 감은 채로 움직여도 풀리지 않아요.",
+      "머리카락을 감싸 물기를 흡수하는 도톰한 헤어 타월입니다. 끝을 비틀어 뒤쪽 단추에 고정하면 두 손이 자유롭습니다.",
     images: shots("linen-towel", "linen"),
     line: "리넨",
     howto: [
@@ -632,14 +635,14 @@ export const items: SampleItem[] = [
     ...sizes({ "300ml": 22000, "500ml": 32000 }),
     soldOut: ["500ml"],
     description:
-      "색을 낸 머리를 위한 약산성 크림 샴푸예요. 거품이 적고 미끄럽게 헹궈져요.",
+      "염색한 모발을 위한 약산성 크림 샴푸입니다. 거품이 적고 헹굴 때 부드럽습니다.",
     images: shots("tomato-shampoo", "tomato"),
     line: "토마토",
     texture: "크림",
     ingredients: [
-      ["시트릭애씨드", "약산성으로 맞추는 데 써요."],
-      ["코코글루코사이드", "코코넛에서 얻은 세정 성분이에요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["시트릭애씨드", "산도 조절 성분"],
+      ["코코글루코사이드", "코코넛 유래 세정 성분"],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "두피까지 충분히 적신 다음 손에서 거품을 내요.",
@@ -656,12 +659,12 @@ export const items: SampleItem[] = [
     category: "treatment",
     ...sizes({ "200ml": 25000 }),
     description:
-      "염색하고 뻣뻣해진 끝에 바르는 약산성 크림이에요. 헹구는 동안 엉킨 끝이 풀려요.",
+      "염색 후 뻣뻣하고 엉키기 쉬운 머리끝에 바르는 약산성 크림입니다.",
     images: shots("tomato-treatment", "tomato"),
     line: "토마토",
     texture: "크림",
     ingredients: [
-      ["시트릭애씨드", "약산성으로 맞추는 데 써요."],
+      ["시트릭애씨드", "산도 조절 성분"],
       ["하이드롤라이즈드케라틴", "머리카락 겉을 감싸 빗질이 매끄러워요."],
       ["동백오일", "끝에 윤기를 남겨요."],
     ],
@@ -685,8 +688,8 @@ export const items: SampleItem[] = [
     line: "토마토",
     texture: "워터",
     ingredients: [
-      ["베타인", "사탕무에서 얻은 보습 성분이에요."],
-      ["글리세린", "물기를 머금는 보습 성분이에요."],
+      ["베타인", "사탕무 유래 보습 성분"],
+      ["글리세린", "수분을 머금는 보습 성분"],
     ],
     howto: [
       "수건으로 두피의 물기를 눌러 내요.",
@@ -703,7 +706,7 @@ export const items: SampleItem[] = [
     category: "finish",
     ...sizes({ "80ml": 27000 }),
     description:
-      "색을 낸 머리끝에 윤기를 더하는 오일이에요. 말리기 전과 외출 전에 한 방울씩 써요.",
+      "염색한 머리끝에 윤기를 더하는 오일입니다. 머리를 말리기 전과 외출 전에 한 방울씩 발라 주세요.",
     images: shots("tomato-oil", "tomato"),
     line: "토마토",
     texture: "오일",
@@ -725,12 +728,12 @@ export const items: SampleItem[] = [
     category: "treatment",
     ...sizes({ "200g": 34000 }),
     description:
-      "염색한 주에 쓰는 약산성 팩이에요. 끝에 두껍게 바르고 수건으로 감싸요.",
+      "염색한 주에 쓰는 약산성 헤어팩입니다. 머리끝에 넉넉히 바르고 수건으로 10분간 감싸 주세요.",
     images: shots("tomato-pack", "tomato"),
     line: "토마토",
     texture: "크림",
     ingredients: [
-      ["시트릭애씨드", "약산성으로 맞추는 데 써요."],
+      ["시트릭애씨드", "산도 조절 성분"],
       ["동백오일", "끝에 윤기를 남겨요."],
       ["하이드롤라이즈드케라틴", "머리카락 겉을 감싸 빗질이 매끄러워요."],
     ],
@@ -749,7 +752,7 @@ export const items: SampleItem[] = [
     category: "towel",
     price: 24000,
     description:
-      "도톰한 올이 물기를 빨리 먹는 머리 수건이에요. 뒤에 단추가 있어 감은 채로 움직여도 풀리지 않아요.",
+      "머리카락을 감싸 물기를 흡수하는 도톰한 헤어 타월입니다. 끝을 비틀어 뒤쪽 단추에 고정하면 두 손이 자유롭습니다.",
     images: shots("tomato-towel", "tomato"),
     line: "토마토",
     howto: [
@@ -781,7 +784,7 @@ export const banners: {
 
 export const sections: { title: string; image?: string; items: string[] }[] = [
   {
-    title: "두피부터",
+    title: "샴푸와 두피 스크럽",
     items: [
       "pistachio-shampoo",
       "apricot-shampoo",
@@ -792,7 +795,7 @@ export const sections: { title: string; image?: string; items: string[] }[] = [
     ],
   },
   {
-    title: "머리끝까지",
+    title: "트리트먼트와 헤어팩",
     items: [
       "pistachio-treatment",
       "apricot-treatment",
@@ -803,12 +806,12 @@ export const sections: { title: string; image?: string; items: string[] }[] = [
     ],
   },
   {
-    title: "감아 두는 10분",
+    title: "단추로 고정하는 헤어 타월",
     image: "section-towel.webp",
     items: ["pistachio-towel", "apricot-towel", "linen-towel", "tomato-towel"],
   },
   {
-    title: "헹군 다음에",
+    title: "두피 에센스·토닉과 헤어 오일",
     items: [
       "pistachio-tonic",
       "apricot-tonic",

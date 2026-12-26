@@ -16,14 +16,15 @@ export function HomeContent() {
   if (!home) return null;
   const { banners, categories, collections, textures, pair } = home;
   // 진열을 아직 정하지 않은 가게도 첫 화면에 상품이 나온다.
-  const [first, ...rest] =
+  const sections =
     collections.length || !products.length
       ? collections
       : [{ title: text.allProducts, products: products.slice(0, 12) }];
+  const hasPair = pair.scalps.length > 0 && pair.ends.length > 0;
   return (
     <main className="shop-home">
       {banners.length > 0 && (
-        <ToneStage banners={banners} products={products} />
+        <ToneStage hasPair={hasPair} banners={banners} products={products} />
       )}
       {categories.length > 0 && (
         <nav aria-label={text.categories} className="shop-categories">
@@ -35,11 +36,8 @@ export function HomeContent() {
           ))}
         </nav>
       )}
-      {first && <Collection collection={first} />}
-      {pair.scalps.length > 0 && pair.ends.length > 0 && (
-        <HomePair pair={pair} products={products} />
-      )}
-      {rest.map((collection, index) => (
+      {hasPair && <HomePair pair={pair} products={products} />}
+      {sections.map((collection, index) => (
         <Collection key={collection.title + index} collection={collection} />
       ))}
       {textures.length > 0 && (

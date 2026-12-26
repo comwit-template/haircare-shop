@@ -4,9 +4,8 @@ import type { CustomerOrdersAPI } from "@/services/app/api/orders";
 import type { UserAPI } from "@/services/app/api/user";
 import { read, write } from "./browser";
 import { sampleData } from "./catalog";
+import { SHIPPING_FEE, FREE_SHIPPING_FROM } from "./shipping";
 
-const SHIPPING_FEE = 3000;
-const FREE_SHIPPING_FROM = 50000;
 const CART = "sample-shop:cart";
 const ORDERS = "sample-shop:orders";
 
@@ -115,10 +114,10 @@ export const sampleOrders: CustomerOrdersAPI & {
     const id = `sample-${now.getTime()}`;
     const order: OrderView = {
       id,
-      number: `견본-${String(now.getTime()).slice(-6)}`,
+      number: `체험-${String(now.getTime()).slice(-6)}`,
       customerEmail: "",
       status: "sample",
-      statusLabel: "견본 주문",
+      statusLabel: "체험 주문",
       paymentStatus: "sample",
       paymentLabel: "결제 없음",
       fulfillmentStatus: "sample",
@@ -137,7 +136,7 @@ export const sampleOrders: CustomerOrdersAPI & {
         name: "",
         phone: "",
         postalCode: "",
-        address: "견본 주문은 배송하지 않아요.",
+        address: "체험 주문은 결제와 배송이 없습니다.",
         detail: "",
         memo: "",
       },

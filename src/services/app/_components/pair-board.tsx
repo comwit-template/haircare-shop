@@ -41,15 +41,17 @@ export function PairBoard({
   }));
   const me = useUser((s) => s.me.data);
   // 두피나 머리끝을 다시 고르면 바꿔 둔 상품도 처음으로 돌아간다.
-  const key = `${pick.scalp}/${pick.ends}`;
-  const [swapped, setSwapped] = useState<{ key: string; ids: PairSwaps }>({
-    key: "",
-    ids: {},
-  });
+  const [swaps, setSwaps] = useState<PairSwaps>({});
   const [swapping, setSwapping] = useState<PairRole | null>(null);
   const [added, setAdded] = useState("");
 
-  const swaps = swapped.key === key ? swapped.ids : {};
+  const select = (next: PairPick) => {
+    if (next.scalp !== pick.scalp || next.ends !== pick.ends) {
+      setSwaps({});
+      setAdded("");
+    }
+    onPick(next);
+  };
   const made = buildPair(pair, products, pick, swaps);
   const sides = PAIR_ROLES.flatMap((role) => made[role] ?? []);
   const skuIds = sides.map((side) => side.sku.id);
@@ -72,14 +74,14 @@ export function PairBoard({
           title={text.scalp}
           items={pair.scalps}
           value={pick.scalp}
-          onPick={(scalp) => onPick({ ...pick, scalp })}
+          onPick={(scalp) => select({ ...pick, scalp })}
         />
         <Choices
           part="ends"
           title={text.ends}
           items={pair.ends}
           value={pick.ends}
-          onPick={(ends) => onPick({ ...pick, ends })}
+          onPick={(ends) => select({ ...pick, ends })}
         />
         <figure className="lr-pair-photo">
           {photo && (
@@ -121,15 +123,18 @@ export function PairBoard({
       </div>
       <div className="lr-pair-buy">
         {/* 규칙의 한 줄은 규칙대로 놓였을 때만 맞는 말이다. */}
-        <p>{Object.keys(swaps).length ? "" : made.text}</p>
-        <strong>{formatMoney(total)}</strong>
+        <p>{made.text}</p>
+        <strong>
+          <small>상품 합계</small>
+          {formatMoney(total)}
+        </strong>
         {!me ? (
           <Button size="lg" asChild>
             <Link href="/login">로그인하고 담기</Link>
           </Button>
         ) : added && added === skuIds.join() ? (
           <Button size="lg" asChild>
-            <Link href="/cart">담았어요. 장바구니 보기</Link>
+            <Link href="/cart">장바구니 보기</Link>
           </Button>
         ) : (
           <Button
@@ -145,12 +150,13 @@ export function PairBoard({
         {cart.error && <Alert tone="destructive">{cart.error}</Alert>}
       </div>
       <SwapPanel
-        title={swapping === "treatment" ? "트리트먼트 바꾸기" : "샴푸 바꾸기"}
+        title={
+          swapping === "treatment" ? "트리트먼트·헤어팩 바꾸기" : "샴푸 바꾸기"
+        }
         side={swapping ? made[swapping] : undefined}
         onClose={() => setSwapping(null)}
         onPick={(productId) => {
-          if (swapping)
-            setSwapped({ key, ids: { ...swaps, [swapping]: productId } });
+          if (swapping) setSwaps({ ...swaps, [swapping]: productId });
           setSwapping(null);
         }}
       />
@@ -228,7 +234,7 @@ function Side({
           )}
         </>
       ) : (
-        <p>지금 살 수 있는 {name}가 없어요.</p>
+        <p>{name} 품절</p>
       )}
     </div>
   );

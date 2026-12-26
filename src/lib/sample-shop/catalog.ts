@@ -53,6 +53,7 @@ const combine = (options: SampleItem["options"] = []) =>
   );
 
 const products: ProductView[] = items.map((item) => {
+  const line = lines.find(({ name }) => name === item.line);
   const skus = combine(item.options).map((options, index) => {
     const key = options.map((option) => option.value).join("/");
     const price = item.prices?.[key] ?? item.price;
@@ -82,7 +83,7 @@ const products: ProductView[] = items.map((item) => {
     detail: {
       label: item.label ?? "",
       line: item.line ?? "",
-      tone: lines.find(({ name }) => name === item.line)?.color ?? "",
+      tone: line?.color ?? "",
       texture: item.texture ?? "",
       ingredients: (item.ingredients ?? []).map(([name, text]) => ({
         name,
@@ -97,10 +98,15 @@ const products: ProductView[] = items.map((item) => {
         ...swatch,
         ...(image ? { image: address(image) } : {}),
       })),
-      facts: (item.facts ?? []).map(([name, value]) => ({
-        name,
-        value,
-      })),
+      facts: [
+        ...(item.texture
+          ? [
+              ["제형", item.texture],
+              ["향", line?.text],
+            ]
+          : []),
+        ...(item.facts ?? []),
+      ].flatMap(([name, value]) => (name && value ? [{ name, value }] : [])),
       table: item.table ?? { title: "", columns: [], rows: [] },
       notice: detailNotice,
     },

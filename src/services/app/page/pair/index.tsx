@@ -11,7 +11,7 @@ export default function Pair() {
         <Suspense
           fallback={
             <div className="shop-loading" role="status">
-              짝을 맞추는 중…
+              추천 조합을 찾는 중…
             </div>
           }
         >

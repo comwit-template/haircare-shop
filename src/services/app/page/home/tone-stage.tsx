@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { ProductView } from "@/lib/commerce";
 import { Button } from "@/lib/components/ui/button";
 import { shopInfo } from "@/lib/shop-info";
@@ -10,24 +10,23 @@ import { storefrontText as text } from "@/lib/ui-text";
 import { ProductCard } from "@/services/app/_components/product-card";
 import { toneOf } from "@/services/app/_components/shot";
 
-const AUTO_MS = 7000;
 /** 배너 아래 끝에 걸쳐 놓는 병의 수. */
 const ROW = 5;
 
 /**
  * 벽, 수건, 병이 한 색인 첫 화면. 색 띠를 누르거나 옆으로 밀면 사진과 병 다섯 개가 통째로 다음 색으로 바뀐다.
- * 손대지 않으면 저절로 넘어가고, 움직임을 줄인 기기에서는 넘어가지 않는다.
  */
 export function ToneStage({
+  hasPair,
   banners,
   products,
 }: {
+  hasPair: boolean;
   banners: StorefrontView["banners"];
   products: ProductView[];
 }) {
   const start = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState(0);
-  const [auto, setAuto] = useState(true);
   const current = Math.min(index, banners.length - 1);
   const banner = banners[current];
   const row = banner.line
@@ -35,28 +34,13 @@ export function ToneStage({
     : [];
 
   const choose = (next: number) => {
-    setAuto(false);
     setIndex((next + banners.length) % banners.length);
   };
-  useEffect(() => {
-    if (
-      !auto ||
-      banners.length < 2 ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const timer = window.setTimeout(() => {
-      if (!document.hidden) setIndex((current + 1) % banners.length);
-    }, AUTO_MS);
-    return () => window.clearTimeout(timer);
-  }, [auto, banners.length, current]);
-
   return (
     <section
       aria-label={text.banners}
       className="lr-stage"
       style={toneOf(banner.color)}
-      onFocus={() => setAuto(false)}
     >
       <div
         className="lr-wall"
@@ -104,6 +88,11 @@ export function ToneStage({
         <div className="lr-mark">
           {banner.text && <p>{banner.text}</p>}
           <h1>{shopInfo.wordmark}</h1>
+          {hasPair && (
+            <Link className="lr-pair-link" href="/pair">
+              두피·모발 맞춤 조합 찾기
+            </Link>
+          )}
         </div>
         {banners.length > 1 && (
           <div className="lr-tones" role="group" aria-label="색 고르기">

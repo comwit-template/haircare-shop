@@ -5,16 +5,16 @@ export const shopInfo = {
   wordmark: "last rinse",
   /** 검색 결과와 공유 미리보기에 나오는 한 문장. */
   description:
-    "두피와 머리끝을 따로 고르는 헤어케어. 샴푸와 트리트먼트를 짝지어 드려요.",
+    "두피 상태에 맞는 샴푸와 모발에 맞는 트리트먼트 또는 헤어팩을 추천합니다.",
   company: "라스트린스",
-  owner: "홍길동",
-  businessNumber: "000-00-00000",
-  mailOrderNumber: "0000-지역-0000",
-  address: "가게 주소",
+  owner: "",
+  businessNumber: "",
+  mailOrderNumber: "",
+  address: "",
   /** 하단에 나온다. 비우면 나오지 않는다. */
   hours: "평일 10:00–17:00",
   /** 배송 안내. 상품 상세의 구매 버튼 아래에 나온다. 비우면 나오지 않는다. */
-  delivery: "출고일과 배송비를 적어 주세요",
-  phone: "010-0000-0000",
-  email: "hello@example.com",
+  delivery: "",
+  phone: "",
+  email: "",
 } as const;

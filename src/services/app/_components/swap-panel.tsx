@@ -42,7 +42,7 @@ export function SwapPanel({
             <span>
               <b>{product.name}</b>
               <small>
-                {[product.detail.texture, product.skus[0]?.options[0]?.value]
+                {[product.detail.texture, buyableSku(product)?.optionLabel]
                   .filter(Boolean)
                   .join(" · ")}
               </small>

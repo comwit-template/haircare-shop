@@ -63,14 +63,21 @@ export function buildPair(
     const sku = product && buyableSku(product);
     return sku && { product, sku, choices };
   };
+  const shampoo = side(pair.shampooCategoryId, rule?.shampooId, swaps.shampoo);
+  const treatment = side(
+    pair.treatmentCategoryId,
+    rule?.treatmentId,
+    swaps.treatment,
+  );
   return {
-    shampoo: side(pair.shampooCategoryId, rule?.shampooId, swaps.shampoo),
-    treatment: side(
-      pair.treatmentCategoryId,
-      rule?.treatmentId,
-      swaps.treatment,
-    ),
-    text: rule?.text ?? "",
+    shampoo,
+    treatment,
+    text:
+      rule &&
+      shampoo?.product.id === rule.shampooId &&
+      treatment?.product.id === rule.treatmentId
+        ? rule.text
+        : "",
   };
 }
 

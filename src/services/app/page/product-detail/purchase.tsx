@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { formatMoney, type ProductView, type SkuView } from "@/lib/commerce";
+import { sampleShop } from "@/lib/shop-mode";
+import { SHIPPING_FEE, FREE_SHIPPING_FROM } from "@/lib/sample-shop/shipping";
 import { shopInfo } from "@/lib/shop-info";
 import { buyableSku } from "@/lib/pair";
 import { useCart } from "@/services/app/state/cart";
@@ -32,6 +34,9 @@ export function Purchase({
   mobile: boolean;
   onSelect?(sku: SkuView): void;
 }) {
+  const delivery = sampleShop
+    ? `${formatMoney(SHIPPING_FEE)} · ${formatMoney(FREE_SHIPPING_FROM)} 이상 무료`
+    : shopInfo.delivery;
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [skuId, setSkuId] = useState(() => buyableSku(product)?.id ?? "");
@@ -57,7 +62,7 @@ export function Purchase({
   }
   const addedNote = added && (
     <p role="status" className="lr-added">
-      장바구니에 담았어요. <Link href="/cart">장바구니 보기</Link>
+      장바구니에 담았습니다. <Link href="/cart">장바구니 보기</Link>
     </p>
   );
   const options = (
@@ -123,21 +128,19 @@ export function Purchase({
             disabled={blocked}
             onClick={() => void submit(false)}
           >
-            장바구니
+            담기
           </Button>
           <Button
             size="lg"
             disabled={blocked}
             onClick={() => void submit(true)}
           >
-            구매하기
+            담고 장바구니 보기
           </Button>
         </div>
       )}
       {!mobile && addedNote}
-      {shopInfo.delivery && (
-        <p className="lr-delivery">배송 · {shopInfo.delivery}</p>
-      )}
+      {delivery && <p className="lr-delivery">배송 · {delivery}</p>}
     </div>
   );
   return mobile ? (
@@ -146,7 +149,7 @@ export function Purchase({
       <div className="shop-buy-bar">
         <span>{product.priceLabel}</span>
         <Button size="lg" disabled={!canBuy} onClick={() => setOpen(true)}>
-          {canBuy ? "구매하기" : "품절"}
+          {canBuy ? "옵션 선택" : "품절"}
         </Button>
       </div>
       <BottomSheet open={open} onOpenChange={setOpen}>

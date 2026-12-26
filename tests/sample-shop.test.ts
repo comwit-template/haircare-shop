@@ -130,6 +130,7 @@ it("changes only the swapped side and replaces a sold-out product", () => {
   const other = { ...before.shampoo!.product, id: "other" };
   const all = [...products, other];
   const after = buildPair(pair, all, pick, { shampoo: "other" });
+  expect(after.text).toBe("");
   expect(after.shampoo!.product.id).toBe("other");
   expect(after.treatment!.product.id).toBe(before.treatment!.product.id);
   const empty = (product: (typeof products)[number]) => ({
@@ -141,6 +142,7 @@ it("changes only the swapped side and replaces a sold-out product", () => {
     all.map((p) => (p.id === id ? empty(p) : p)),
     pick,
   );
+  expect(soldOut.text).toBe("");
   expect(soldOut.shampoo!.product.id).not.toBe(id);
   expect(soldOut.shampoo!.product.categoryId).toBe(pair.shampooCategoryId);
   expect(buildPair(pair, all.map(empty), pick).shampoo).toBeUndefined();

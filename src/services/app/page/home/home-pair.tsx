@@ -15,13 +15,9 @@ export function HomePair({
 }) {
   const [pick, setPick] = useState(() => resolvePick(pair, {}));
   return (
-    <section className="lr-home-pair" aria-label="두피와 머리끝 따로 고르기">
+    <section className="lr-home-pair" aria-label="두피·모발 맞춤 조합">
       <h2>
-        <Link href={pairHref(pick)}>
-          두피 따로,
-          <br />
-          머리끝 따로
-        </Link>
+        <Link href={pairHref(pick)}>두피·모발 맞춤 조합</Link>
       </h2>
       <PairBoard pair={pair} products={products} pick={pick} onPick={setPick} />
     </section>

@@ -59,7 +59,7 @@ export default function OrderDetail({ orderId }: { orderId: string }) {
           <dd>{order.shippingLabel}</dd>
         </div>
         <div>
-          <dt>총 결제금액</dt>
+          <dt>총 주문 금액</dt>
           <dd>{order.totalLabel}</dd>
         </div>
         <div>
