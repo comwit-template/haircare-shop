@@ -50,7 +50,7 @@ function FromList({ productId }: { productId: string }) {
   return (
     <div
       onClickCapture={(event) => {
-        if (!(event.target as HTMLElement).closest(".shop-product-grid a"))
+        if (!(event.target as HTMLElement).closest(".lr-band a"))
           return;
         event.preventDefault();
         setOpened(true);

@@ -106,7 +106,7 @@ export const PendingCategory: Story = {
     );
     await expect(canvas.queryByText(product.name)).toBeNull();
     await expect(
-      canvasElement.querySelector('.shop-product-grid[aria-busy="true"]'),
+      canvasElement.querySelector('.lr-band[aria-busy="true"]'),
     ).toBeVisible();
   },
 };
